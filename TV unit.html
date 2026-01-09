@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium TV Units | Furniture Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #ffc107;
+      --dark-color: #212529;
+      --text-muted: #6c757d;
+    }
+
+    body {
+      background-color: hsl(60, 11%, 40%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Image Container Styles */
+    .img-container {
+      border-radius: 15px; 
+      overflow: hidden;
+      margin-bottom: 15px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Product Card Styles */
+    .category-card {
+      background: white;
+      padding: 15px;
+      border-radius: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #eee;
+      /* In do lines se cards ki height barabar hogi */
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .category-card:hover .img-container {
+      transform: scale(1.02);
+    }
+
+    .category-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--dark-color);
+      margin-bottom: 5px;
+    }
+
+    .price-tag {
+      font-weight: bold;
+      color: #28a745;
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-buy {
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: 600;
+      transition: 0.3s;
+      /* Isse button hamesha bottom par rahega */
+      margin-top: auto; 
+    } 
+
+    @media (min-width: 992px) {
+      .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+      }
+    } 
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Furniture<span class="text-warning">Shop</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">TVUnit Collection</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="py-5 text-center bg-light border-bottom">
+    <div class="container">
+      <h1 class="display-4 fw-bold"><span class="text-warning">TVUnit </span>Collection</h1>
+      <p class="lead text-muted">Discover comfort and style for your home.</p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 justify-content-center d-flex align-items-stretch">
+        
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 1.jpg" alt="Modern Sofa">
+            </div>
+            <p class="category-name">Modern Fabric Sofa</p>
+            <p class="price-tag">$450.00
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image2.jpg" alt="Luxury Sofa">
+            </div>
+            <p class="category-name">Royal Velvet Sofa</p>
+            <p class="price-tag">$850.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 3.jpg" alt="Classic Sofa">
+            </div>
+            <p class="category-name">Comfort Lounge Sofa</p>
+            <p class="price-tag">$620.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 4.jpg" alt="Minimalist Sofa">
+            </div>
+            <p class="category-name">Minimalist Oak Sofa</p>
+            <p class="price-tag">$395.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 5.jpg" alt="Leather Sofa">
+            </div>
+            <p class="category-name">Premium Leather Sofa</p>
+            <p class="price-tag">$950.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 6.jpg" alt="Office Sofa">
+            </div>
+            <p class="category-name">Executive Office Sofa</p>
+            <p class="price-tag">$580.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src= "image 7.jpg" alt="Sectional Sofa">
+            </div>
+            <p class="category-name">L-Shape Sectional</p>
+            <p class="price-tag">$1,200.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 8.jpg" alt="Corner Sofa">
+            </div>
+            <p class="category-name">Designer Corner Sofa</p>
+            <p class="price-tag">$750.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="images 9.jpg" alt="Velvet Sofa">
+            </div>
+            <p class="category-name">Grand Velvet Sofa</p>
+            <p class="price-tag">$890.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2-4">
+          <div class="category-card text-center">
+            <div class="img-container shadow-sm">
+              <img src="image 10.jpg" alt="Majestic Royal Sofa">
+            </div>
+            <p class="category-name">Majestic Royal Sofa</p>
+            <p class="price-tag">$1,100.00</p>
+            <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 FurnitureShop | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

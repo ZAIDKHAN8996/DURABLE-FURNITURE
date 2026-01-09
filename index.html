@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Furniture</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-color: #ffc107;
+            --dark-color: #212529;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: hsl(60, 11%, 40%);
+            padding-top: 50px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        #cartSidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Shuruat mein chupa rahega */
+    width: 400px;
+    height: 100%;
+    background: white;
+    z-index: 2001;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    transition: 0.4s ease-in-out;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+#cartSidebar.active {
+    right: 0; /* Click karne par samne aayega */
+}
+
+#cartOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 2000;
+}
+
+.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+.close-cart { font-size: 28px; cursor: pointer; }
+.cart-items-container { flex-grow: 1; overflow-y: auto; margin-top: 20px; }
+.cart-item { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+.cart-item img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; }
+.btn-checkout { background: #fd7e14; color: white; border: none; width: 100%; padding: 12px; border-radius: 30px; font-weight: bold; margin-top: 20px; }
+
+        h2.section-title {
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--dark-color);
+        }
+
+        .carousel-item img {
+    height: 500px; 
+    
+}
+
+        h2.section-title::after {
+            content: "";
+            width: 90px;
+            height: 4px;
+            background: var(--primary-color);
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            border-radius: 15px;
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark-color);
+            margin-top: 15px;
+            text-transform: capitalize;
+        }
+
+        .price, .price-tag {
+            font-weight: bold;
+            color: #28a745;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .btn-buy {
+            background-color: white;
+            color: black;
+            border-radius: 25px;
+            padding: 8px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #ccc;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-buy:hover {
+            background-color: black !important;
+            color: var(--primary-color) !important;
+            border-left: 5px solid var(--primary-color) !important;
+            border-right: 5px solid var(--primary-color) !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-top: 1px solid black;
+            border-bottom: 1px solid black;
+        }
+
+        
+        .load-more-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button-load {
+            display: inline-block;
+            padding: 10px 30px;
+            background-color: var(--dark-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .button-load:hover {
+            background-color: black;
+            border-left: 5px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+    
+
+
+        .main-footer {
+    background: #212529;
+    color: #f1f1f1;
+    padding: 50px 0 25px;
+}
+
+.footer-top {
+    font-size: 20px;
+    color: #ffc107;
+}
+
+.main-footer h5 {
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #ffc107;
+}
+
+.footer-address {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    margin: 0 6px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    background: #ffc107;
+    color: #000;
+}
+
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Furniture<span class="text-warning">Shop</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+                    <li class="nav-item dropdown">
+                       
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Products</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#sofas">Sofas</a></li>
+                            <li><a class="dropdown-item" href="#chairs">Chairs</a></li>
+                            <li><a class="dropdown-item" href="#dining">Dining Tables</a></li>
+                            <li><a class="dropdown-item" href="#tv">TV Units</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="carouselExampleFade" class="carousel slide carousel-fade">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="lotus-design-n-print-EoTUCbv9Jrs-unsplash.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item">
+                <img src="chastity-cortijo-R-w5Q-4Mqm0-unsplash.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item">
+                <img src="vojtech-bruzek-Yrxr3bsPdS0-unsplash.jpg" class="d-block w-100" alt="..." />
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <section class="py-5" id="sofas">
+        <div class="container">
+            <h2 class="section-title">Luxury Sofas</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="paul-weaver-nWidMEQsnAQ-unsplash.jpg" alt="Tan Leather Sofa" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Vintage Tan Leather</h5>
+                            <p class="category-name">Modern Fabric Sofa</p>
+                            <p class="price-tag">Rs.40.000</p>
+                            
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="kam-idris-wF9NH87U-2E-unsplash.jpg" alt="Emerald Sofa" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Royal Velvet Pavilion</h5>
+                            <p class="category-name">Modern Fabric Sofa</p>
+                            <p class="price-tag">Rs.45.000</p>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="naomi-hebert-2dcYhvbHV-M-unsplash.jpg" alt="Fabric Sofa" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Nordic Fabric Sofa</h5>
+                            <p class="category-name">Modern Fabric Sofa</p>
+                            <p class="price-tag">Rs.50.000</p>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-container">
+                <a href="sofa.html" class="button-load">Load More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="chairs">
+        <div class="container">
+            <h2 class="section-title">Designer Chairs</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="kari-shea-ItMggD0EguY-unsplash.jpg" alt="Accent Chair" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Urban Accent Chair</h5>
+                            <p class="card-text">Stylish statement piece with ergonomic support.</p>
+                            <div class="price">Rs. 25,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="kelly-sikkema-Pvse_0mSm6Y-unsplash.jpg" alt="Office Chair" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Executive Comfort Plus</h5>
+                            <p class="card-text">Professional grade office chair for long hours.</p>
+                            <div class="price">Rs. 35,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="scopic-ltd-NLlWwR4d3qU-unsplash.jpg" alt="Lounge Chair" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Relaxation Lounge Pro</h5>
+                            <p class="card-text">Deep-seat comfort with a solid wood frame.</p>
+                            <div class="price">Rs. 45,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-container">
+                <a href="chair.html" class="button-load">Load More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="dining">
+        <div class="container">
+            <h2 class="section-title">Dining Collections</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="dining table 1.jpg" alt="Classic Dining" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Imperial Oak Dining</h5>
+                            <p class="card-text">Solid oak wood table that comfortably seats six.</p>
+                            <div class="price">Rs. 95,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="dining table 2.webp" alt="Marble Dining" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Luxury Marble Feast</h5>
+                            <p class="card-text">Genuine Italian marble top with golden accents.</p>
+                            <div class="price">Rs. 180,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="dining table 3.webp" alt="Modern Dining" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Urban Glass Series</h5>
+                            <p class="card-text">Tempered glass finish, ideal for modern living.</p>
+                            <div class="price">Rs. 65,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-container">
+                <a href="dining.html" class="button-load">Load More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="tv">
+        <div class="container">
+            <h2 class="section-title">TV Units</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="tv unit 1.jfif" alt="Floating Unit" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Floating Zen Console</h5>
+                            <p class="card-text">Space-saving wall-mounted design with cable management.</p>
+                            <div class="price">Rs. 28,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="tv unit 2.jpg" alt="Grand Unit" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Grand Cinema Stand</h5>
+                            <p class="card-text">Wide-base wooden unit with ample media storage.</p>
+                            <div class="price">Rs. 42,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm">
+                        <img src="tv unit 3.jpg" alt="Minimalist Unit" />
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Minimalist Walnut Hub</h5>
+                            <p class="card-text">Dark walnut finish for a clean, clutter-free aesthetic.</p>
+                            <div class="price">Rs. 35,000</div>
+                            <button class="btn btn-buy w-100">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more-container">
+                <a href="TV unit.html" class="button-load">Load More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form class="card p-4 shadow" onsubmit="handleFormSubmit(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="fullname" class="form-control" required />
+                            <label class="form-label mt-2">Contact No</label>
+                            <input type="text" id="contact_no" class="form-control" required maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+    <div class="container">
+
+        <div class="footer-top text-center mb-4">
+            Call Us <i class="fa-solid fa-phone"></i>
+            <span class="fw-bold">03300123456</span>
+        </div>
+
+        <div class="row text-center text-md-start">
+
+            
+            <div class="col-md-4 mb-4">
+                <h5>Help</h5>
+                <ul class="footer-links">
+                    <li><a href="#contact">Contact Us</a></li>
+                    
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <h5>Address</h5>
+                <p class="footer-address">
+                    Jameel Jalabi, Road, Block-B Block B North Nazimabad Town, Karachi, 74700, Pakistan.
+                    
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-social text-center mt-4">
+            <h5>Follow us on Social</h5>
+
+            <a href="https://www.instagram.com/" target="_blank">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="https://wa.me/923001234567" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+
+        <hr class="text-secondary mt-4">
+
+        <p class="text-center small mb-0">
+            © 2025 FurnitureShop | All Rights Reserved
+        </p>
+
+    </div>
+</footer>
+
+
+    <script>
+        document.getElementById("fullname").addEventListener("input", function () {
+            this.value = this.value.replace(/[^a-zA-Z\s]/g, "");
+        });
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Form submitted successfully!");
+        }
+
+    let currentPrice = 0;
+    let currentQty = 1;
+
+    // Cart ko kholne aur band karne ka function
+    function toggleCart() {
+        document.querySelector('.cart').classList.toggle('active');
+        document.querySelector('.cart-overlay').classList.toggle('active');
+    }
+
+    // Product ko cart mein add karne aur cart show karne ka function
+    function addToCart(name, price, img) {
+        currentPrice = price;
+        currentQty = 1;
+        
+        document.getElementById('itemTitle').innerText = name;
+        document.getElementById('cartPrice').innerText = price;
+        document.getElementById('qty').innerText = currentQty;
+        document.getElementById('total').innerText = price;
+        
+        // Image update (optional)
+        document.querySelector('.cart-item img').src = img;
+
+        toggleCart(); // Cart ko slide in karo
+    }
+
+    function changeQty(val) {
+        currentQty += val;
+        if(currentQty < 1) currentQty = 1;
+        
+        document.getElementById('qty').innerText = currentQty;
+        document.getElementById('total').innerText = currentPrice * currentQty;
+    }
+
+
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

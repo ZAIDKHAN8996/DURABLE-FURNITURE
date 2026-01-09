@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Shopping Cart</title>
+
+<style>
+  :root {
+    --primary-color: #ffc107;
+    --primary-hover: #e5ad06;
+    --dark-color: #212529;
+    --text-muted: #6c757d;
+    --bg-gradient: hsl(60, 11%, 40%);
+  }
+
+  .main-navbar {
+    background-color: #212529; /* Dark background from your image */
+    padding: 15px 0;
+    width: 100%;
+    position: fixed; /* Isse navbar scroll karne par apni jagah rahega */
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Taake navbar har cheez ke upar rahe */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+/* Logo Styling */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: #ffc107; /* Aapka primary yellow color */
+}
+
+/* Links Styling */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #adb5bd; /* Muted text color */
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: white; /* Hover karne par text white hoga */
+}
+
+/* Body Adjustment */
+body {
+    padding-top: 80px; /* Navbar fixed hai isliye body ko thoda niche push kiya hai */
+}
+
+/* Responsive (Mobile ke liye) */
+@media (max-width: 600px) {
+    .nav-links {
+        gap: 15px;
+    }
+    .logo {
+        font-size: 1.2rem;
+    }
+}
+  body {
+    background-color: var(--bg-gradient);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  /* Cart Main Container */
+  .cart {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 25px;
+    border-radius: 25px; /* Consistent with your cards */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    color: var(--dark-color);
+    transition: transform 0.3s ease;
+  }
+
+  /* Header Section */
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .cart-header h3 {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .close-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: 0.3s;
+  }
+
+  .close-icon:hover { color: var(--dark-color); transform: rotate(90deg); }
+
+  #itemsCount {
+    color: var(--text-muted);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 25px;
+  }
+
+  /* Cart Item Styling */
+  .cart-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f1f1;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .cart-item img {
+    width: 90px;
+    height: 90px;
+    border-radius: 15px; /* Rounded like your card images */
+    object-fit: cover;
+    background: #f8f9fa;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .cart-item:hover img { transform: scale(1.05); }
+
+  .item-details { flex: 1; }
+
+  .item-details strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+    color: var(--dark-color);
+  }
+
+  .item-details .specs {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  /* Price Section */
+  .price .old-price {
+    text-decoration: line-through;
+    color: #adb5bd;
+    font-size: 0.85rem;
+    margin-right: 8px;
+  }
+
+  .new-price {
+    color: #28a745;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  /* Quantity Controls - Modern Pill Style */
+  .qty {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+    background: #f1f3f5;
+    width: fit-content;
+    padding: 5px 15px;
+    border-radius: 30px;
+  }
+
+  .qty button {
+    border: none;
+    background: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--dark-color);
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .qty button:hover { color: var(--primary-hover); }
+
+  .qty #qty { font-weight: 700; min-width: 25px; text-align: center; }
+
+  /* Remove Icon */
+  .remove {
+    position: absolute;
+    top: 15px;
+    right: 0;
+    cursor: pointer;
+    background: #fff0f0;
+    color: #ff4d4d;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    transition: 0.3s;
+  }
+
+  .remove:hover { background: #ff4d4d; color: white; }
+
+  /* Summary Section */
+  .summary {
+    margin-top: 25px;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .summary div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .summary div:last-child { margin-bottom: 0; padding-top: 10px; border-top: 1px dashed #ddd; }
+
+  .summary strong span { font-size: 1.2rem; color: var(--dark-color); }
+
+  /* Installment Box */
+  .badmay {
+    background: #fff9e6;
+    padding: 12px 15px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    margin: 20px 0;
+    border: 1px solid #ffeeba;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badmay strong:first-child {
+    background: var(--dark-color);
+    color: var(--primary-color);
+    padding: 2px 8px;
+    border-radius: 5px;
+    text-transform: lowercase;
+  }
+
+  /* Footer Buttons */
+  .checkout, .view-cart {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .checkout {
+    background: var(--primary-color);
+    color: var(--dark-color);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+  }
+
+  .checkout:hover {
+    background: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.4);
+  }
+
+  .view-cart {
+    background: transparent;
+    border: 2px solid #eee;
+    color: var(--dark-color);
+  }
+
+  .view-cart:hover {
+    background: #f8f9fa;
+    border-color: #ddd;
+  }
+
+  .footer-note {
+    display: block;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+
+<body>
+
+    <nav class="main-navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                Furniture<span>Shop</span>
+            </a>
+    
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">Buy Card</a></li>
+            </ul>
+        </div>
+    </nav>
+   
+
+<div class="cart">
+    <div class="cart-header">
+        <h3>Buy Cart</h3>
+        <span class="close-icon">✖</span>
+    </div>
+    <small id="itemsCount">1 item</small>
+
+    <div class="cart-item" id="cartItem">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=200" alt="Sofa">
+
+        <div class="item-details">
+            <strong>Billy 2 Seater Sofa</strong>
+            <div class="specs">2 Seater / Emerald Green</div>
+
+            <div class="price">
+                <span class="old-price">Rs.49,900</span>
+                <span class="new-price">Rs. <span id="priceDisplay">24,999</span></span>
+            </div>
+
+            <div class="qty">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="qty">1</span>
+                <button onclick="changeQty(1)">+</button>
+            </div>
+        </div>
+
+        <div class="remove" onclick="removeItem()" title="Remove Item">✖</div>
+    </div>
+
+    <div class="summary">
+        <div>
+            <span>Sub total:</span>
+            <strong>Rs. <span id="subtotal">24999</span></strong>
+        </div>
+        <div>
+            <span>Total:</span>
+            <strong>Rs. <span id="total">24999</span></strong>
+        </div>
+    </div>
+
+    <div class="badmay">
+        <strong>badmay</strong> 
+        <span>Pay in 3 Installments of <strong>Rs. 8,333</strong></span>
+    </div>
+
+    <small class="footer-note">Taxes and shipping fee will be calculated at checkout</small>
+
+    <button class="checkout">Checkout Now</button>
+    <button class="view-cart">View Shopping Bag</button>
+</div>
+
+<script>
+let unitPrice = 24999;
+let currentQty = 1;
+
+function changeQty(value) {
+    currentQty += value;
+    if (currentQty < 1) currentQty = 1;
+    
+    document.getElementById("qty").innerText = currentQty;
+    updatePrices();
+}
+
+function updatePrices() {
+    let finalAmount = unitPrice * currentQty;
+    
+    // Formatting numbers with commas for better look
+    let formattedTotal = finalAmount.toLocaleString();
+    
+    document.getElementById("subtotal").innerText = formattedTotal;
+    document.getElementById("total").innerText = formattedTotal;
+}
+
+function removeItem() {
+    if(confirm("Are you sure you want to remove this item?")) {
+        const item = document.getElementById("cartItem");
+        item.style.opacity = "0";
+        item.style.transform = "translateX(20px)";
+        
+        setTimeout(() => {
+            item.style.display = "none";
+            document.getElementById("subtotal").innerText = "0";
+            document.getElementById("total").innerText = "0";
+            document.getElementById("itemsCount").innerText = "0 items";
+        }, 300);
+    }
+}
+</script>
+
+</body>
+</html>

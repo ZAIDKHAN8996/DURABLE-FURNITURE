@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Chairs | Furniture Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+   :root {
+      --primary-color: #ffc107;
+      --dark-color: #212529;
+      --text-muted: #6c757d;
+    }
+
+    body {
+      background-color: hsl(60, 11%, 40%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Image Container Styles */
+    .img-container {
+      border-radius: 15px; 
+      overflow: hidden;
+      margin-bottom: 15px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Product Card Styles */
+    .category-card {
+      background: white;
+      padding: 15px;
+      border-radius: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #eee;
+      /* In do lines se cards ki height barabar hogi */
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .category-card:hover .img-container {
+      transform: scale(1.02);
+    }
+
+    .category-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--dark-color);
+      margin-bottom: 5px;
+    }
+
+    .price-tag {
+      font-weight: bold;
+      color: #28a745;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-buy {
+      border-radius: 25px;
+      padding: 8px 20px;
+      font-weight: 600;
+      transition: 0.3s;
+      /* Isse button hamesha bottom par rahega */
+      margin-top: auto; 
+    } 
+
+    @media (min-width: 992px) {
+      .col-lg-2-4 {
+        flex: 0 0 auto;
+        width: 20%;
+      }
+    } 
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Furniture<span class="text-warning">Shop</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Chair Collection</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="py-5 text-center bg-light border-bottom">
+    <div class="container">
+      <h1 class="display-4 fw-bold"><span class="text-warning">Chair</span>Collection</h1>
+      <p class="lead text-muted">Discover comfort and style for your home and office.</p>
+    </div>
+  </header>
+
+ <section class="py-5">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+      
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 11.jfif" alt="Velvet Chair">
+          </div>
+          <p class="category-name">Modern Velvet Dining Chair</p>
+          <p class="price-tag">Rs. 12,500</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 12.jfif" alt="Luxury Armchair">
+          </div>
+          <p class="category-name">Royal Luxury Armchair</p>
+          <p class="price-tag">Rs. 24,000</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 13.jfif" alt="Office Chair">
+          </div>
+          <p class="category-name">Ergonomic Office Chair</p>
+          <p class="price-tag">Rs. 18,500</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 14.jfif" alt="Accent Chair">
+          </div>
+          <p class="category-name">Minimalist Accent Chair</p>
+          <p class="price-tag">Rs. 15,900</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 15.jfif" alt="Leather Chair">
+          </div>
+          <p class="category-name">Premium Leather Lounge</p>
+          <p class="price-tag">Rs. 32,000</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+    </div> 
+
+    <div class="row g-4 justify-content-center mt-4">
+      
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 16.jfif" alt="Executive Chair">
+          </div>
+          <p class="category-name">Executive Boss Chair</p>
+          <p class="price-tag">Rs. 28,500</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 17.jfif" alt="Swivel Chair">
+          </div>
+          <p class="category-name">Comfort Swivel Chair</p>
+          <p class="price-tag">Rs. 14,000</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 18.jfif" alt="Tufted Chair">
+          </div>
+          <p class="category-name">Designer Tufted Chair</p>
+          <p class="price-tag">Rs. 19,500</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 19.jfif" alt="Velvet Lounge">
+          </div>
+          <p class="category-name">Grand Velvet Lounge Chair</p>
+          <p class="price-tag">Rs. 26,000</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4 col-lg-2-4">
+        <div class="category-card text-center">
+          <div class="img-container shadow-sm">
+            <img src="download 20.jfif" alt="Nordic Chair">
+          </div>
+          <p class="category-name">Nordic Wooden Master</p>
+          <p class="price-tag">Rs. 21,000</p>
+          <button class="btn btn-outline-dark btn-sm btn-buy w-100">Add to Cart</button>
+        </div>
+      </div>
+
+    </div> 
+  </div>
+</section>
+
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 FurnitureShop | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
